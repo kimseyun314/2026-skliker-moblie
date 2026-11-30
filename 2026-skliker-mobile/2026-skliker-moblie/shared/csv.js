@@ -12,6 +12,7 @@
     ['id', 'ID', ['id', 'qr', 'qrid', '아이디', '큐알']],
     ['nickname', '닉네임', ['nickname', '닉네임', '이름']],
     ['number', '등번호', ['number', 'no', '등번호', '번호']],
+    ['emoji', '이모지', ['emoji', '이모지', '이모티콘']],
     ['nameEn', '영문이름', ['nameen', '영문이름', '영문', '영어이름']],
     ['answers', '응답', ['answers', '응답', '성향', '답']],
     ['moment', '하이라이트', ['moment', 'highlight', '하이라이트', '최고의순간', '한줄']],
@@ -78,6 +79,7 @@
       players.push({
         id, nickname,
         number: num === '' ? '' : Number(num),
+        emoji: get('emoji'),
         nameEn: get('nameEn'),
         answers: get('answers'),
         moment: get('moment'),

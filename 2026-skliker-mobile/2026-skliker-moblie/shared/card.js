@@ -33,7 +33,8 @@
 
   /** 디스플레이 서체(Anton)에는 한글이 없어서, 한글 부분만 굵은 고딕으로 감싸요 */
   const disp = (s) => esc(s).replace(/([\u3131-\u318E\uAC00-\uD7A3]+(?:\s+[\u3131-\u318E\uAC00-\uD7A3]+)*)/g, '<span class="ko">$1</span>');
-  const bigName = (p) => disp(p.cardName || p.nameEn || p.nickname); // cardName: 진행 슬라이드에서만 넣는 실명
+  const bigName = (p) => disp(p.cardName || p.nameEn || p.nickname); // 앞면 큰 이름. cardName: 실물 카드·슬라이드에서만 넣는 실명
+  const backName = (p) => disp(p.nickname || p.nameEn || ''); // 뒷면은 항상 닉네임
   const subName = (p) => (p.nameEn ? esc(p.nickname) : '');
   const season = (meta) => esc((meta && meta.season) || 2026);
 
@@ -46,8 +47,7 @@
   <div class="cf-in">
     <div class="cf-lime"></div>
     <div class="cf-top chrome">${photo}
-      <div class="cf-circ cf-type"><small>TYPE</small><b>${t.ko}</b></div>
-      <div class="cf-circ cf-emb">${emblem()}</div>
+      ${p.emoji ? `<div class="cf-emo" aria-label="이모지">${esc(p.emoji)}</div>` : `<div class="cf-circ cf-emb">${emblem()}</div>`}
     </div>
     <div class="cf-numwrap">
       <div class="cf-num"><span class="sh" aria-hidden="true">${esc(p.number)}</span><span class="fg">${esc(p.number)}</span></div>
@@ -97,7 +97,7 @@ ${lab('FIXO', 'top:7px;left:9px')}${lab('PIVO', 'top:7px;right:9px')}${lab('GOLE
     const t = T()[p.type];
     return `<div class="skl-card cb">
   <div class="cb-in">
-    <div class="cb-head"><div class="cb-no">${esc(p.number)}</div><div class="cb-name">${bigName(p)}</div><div class="cb-club">SK LIKER FUTSAL CLUB<br>${season(meta)} SEASON CLOSING</div>${emblem(meta, 'cb-logo')}</div>
+    <div class="cb-head"><div class="cb-no">${esc(p.number)}</div><div class="cb-name">${backName(p)}</div><div class="cb-club">SK LIKER FUTSAL CLUB<br>${season(meta)} SEASON CLOSING</div>${emblem(meta, 'cb-logo')}</div>
     <div class="cb-body">
       <div class="cb-box">
         <div class="cb-k">01  TYPE</div>

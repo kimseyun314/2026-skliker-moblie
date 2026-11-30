@@ -52,6 +52,13 @@
   }
   const GK = (v) => (/피하|no/i.test(v) ? 'no' : /좋아|맡겨|yes/i.test(v) ? 'yes' : 'ok');
   const PLAY = (v) => (/응원|진행|cheer/i.test(v) ? 'cheer' : /절반|half/i.test(v) ? 'half' : 'full');
+  /** 이모지 칸에서 첫 이모지 하나만 (예: "🫠 이거 제 이모지야" → 🫠) */
+  function firstEmoji(v) {
+    const s = String(v || '').trim();
+    if (!s) return '';
+    const segs = typeof Intl !== 'undefined' && Intl.Segmenter ? Array.from(new Intl.Segmenter('ko', { granularity: 'grapheme' }).segment(s), (x) => x.segment) : Array.from(s);
+    return segs.find((g) => /\p{Extended_Pictographic}/u.test(g)) || '';
+  }
   const EXP = (v) => (/이상/.test(v) ? 2 : /1\s*~\s*2/.test(v) ? 1 : 0);
 
   /**
@@ -102,7 +109,7 @@
       responses.push({
         row: n + 2, ts: pick(r, 'ts'), name, nickname,
         number: num === '' ? '' : Number(num),
-        nameEn: pick(r, 'nameEn'), emoji: pick(r, 'emoji'), moment: pick(r, 'moment'),
+        nameEn: pick(r, 'nameEn'), emoji: firstEmoji(pick(r, 'emoji')), moment: pick(r, 'moment'),
         photoLink: pick(r, 'photo'),
         answers: a.slice(0, 6) + ' ' + a.slice(6),
         gk: GK(pick(r, 'gk')), play: PLAY(pick(r, 'play')), exp: EXP(pick(r, 'exp')),
@@ -189,7 +196,7 @@
       Object.assign(row, {
         nickname: r.nickname, name: r.name, number: r.number, answers: r.answers,
         moment: r.moment || row.moment || '', gk: r.gk, play: r.play, exp: r.exp,
-        emoji: r.emoji, photoLink: r.photoLink,
+        emoji: r.emoji || row.emoji || '', photoLink: r.photoLink,
         nameEn: row.nameEn || r.nameEn || '', photo: row.photo || '',
         _fromForm: true,
       });

@@ -311,7 +311,7 @@
   }
 
   /* ---------- 팀 결성 ---------- */
-  const ROW = { PIVO: 8, ALA: 34, FIXO: 59, GOLEIRO: 87 };
+  const ROW = { PIVO: 7, ALA: 31, FIXO: 59, GOLEIRO: 87 };
   const SPREAD = { PIVO: 24, ALA: 32, FIXO: 24, GOLEIRO: 18 };
   function slotOf(role, i, n) {
     const y = ROW[role] || ROW.ALA, d = SPREAD[role] || 24;

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-26T23:05:58.088Z",
-  "count": 17,
-  "fieldCount": 16,
+  "generatedAt": "2026-11-30T04:50:32.445Z",
+  "count": 19,
+  "fieldCount": 18,
   "coaches": [
     {
       "id": "6zvngg",
@@ -20,8 +20,8 @@
   },
   "typeCount": {
     "PIVO": 3,
-    "ALA": 5,
-    "FIXO": 5,
+    "ALA": 6,
+    "FIXO": 6,
     "GOLEIRO": 4
   },
   "types": [
@@ -60,7 +60,8 @@
         "jeuapq",
         "9csqcw",
         "vat2m5",
-        "y8z58q"
+        "y8z58q",
+        "s8qn9f"
       ]
     },
     {
@@ -80,7 +81,8 @@
         "yc8x9y",
         "2mt67v",
         "g8ytyp",
-        "nsqbge"
+        "nsqbge",
+        "tf7k9d"
       ]
     },
     {
@@ -108,11 +110,11 @@
       "index": 0,
       "name": "산타 FC",
       "color": "#E63946",
-      "size": 5,
-      "field": 5,
+      "size": 6,
+      "field": 6,
       "roles": {
         "GOLEIRO": 1,
-        "FIXO": 1,
+        "FIXO": 2,
         "ALA": 2,
         "PIVO": 1,
         "CHEER": 0
@@ -120,23 +122,24 @@
       "types": {
         "PIVO": 1,
         "ALA": 2,
-        "FIXO": 1,
+        "FIXO": 2,
         "GOLEIRO": 1
       },
-      "avgChallenge": 8,
-      "avgLead": 11,
+      "avgChallenge": 7.8,
+      "avgLead": 11.5,
       "ability": {
-        "PIVO": 66,
-        "ALA": 68.6,
-        "FIXO": 68.4,
-        "GOLEIRO": 72.2
+        "PIVO": 66.5,
+        "ALA": 67.7,
+        "FIXO": 69.8,
+        "GOLEIRO": 71.7
       },
       "members": [
         "a2qwaa",
         "fdt5ux",
         "yc8x9y",
         "vat2m5",
-        "3trhcb"
+        "3trhcb",
+        "tf7k9d"
       ]
     },
     {
@@ -179,35 +182,36 @@
       "index": 2,
       "name": "눈사람 FC",
       "color": "#4EA8DE",
-      "size": 5,
-      "field": 5,
+      "size": 6,
+      "field": 6,
       "roles": {
         "GOLEIRO": 1,
         "FIXO": 2,
-        "ALA": 1,
+        "ALA": 2,
         "PIVO": 1,
         "CHEER": 0
       },
       "types": {
         "PIVO": 1,
-        "ALA": 1,
+        "ALA": 2,
         "FIXO": 2,
         "GOLEIRO": 1
       },
-      "avgChallenge": 9.4,
-      "avgLead": 11.2,
+      "avgChallenge": 9.5,
+      "avgLead": 10.8,
       "ability": {
-        "PIVO": 67.2,
-        "ALA": 71.8,
-        "FIXO": 67.6,
-        "GOLEIRO": 68.2
+        "PIVO": 67,
+        "ALA": 72.5,
+        "FIXO": 66.8,
+        "GOLEIRO": 69
       },
       "members": [
         "g8ytyp",
         "9csqcw",
         "3ywtwy",
         "nsqbge",
-        "dt347d"
+        "dt347d",
+        "s8qn9f"
       ]
     }
   ],
@@ -718,6 +722,66 @@
       "team": 1,
       "teamName": "루돌프 FC",
       "role": "ALA",
+      "play": "full",
+      "gk": "ok",
+      "valid": true
+    },
+    {
+      "id": "s8qn9f",
+      "nickname": "SH LEE",
+      "number": 14,
+      "x": 10,
+      "y": 9,
+      "type": "ALA",
+      "typeKo": "아라",
+      "typeNick": "에너자이저",
+      "subtype": "연결형 아라",
+      "tags": [
+        "#신메뉴헌터",
+        "#함께가좋아"
+      ],
+      "aff": {
+        "PIVO": 66,
+        "ALA": 76,
+        "FIXO": 63,
+        "GOLEIRO": 73
+      },
+      "best": "ALA",
+      "ability": "활동력",
+      "line": "먼저 뛰어들고, 같이 웃는 사람",
+      "team": 2,
+      "teamName": "눈사람 FC",
+      "role": "ALA",
+      "play": "full",
+      "gk": "ok",
+      "valid": true
+    },
+    {
+      "id": "tf7k9d",
+      "nickname": "sumingki",
+      "number": 12,
+      "x": 7,
+      "y": 14,
+      "type": "FIXO",
+      "typeKo": "픽소",
+      "typeNick": "설계자",
+      "subtype": "설계형 픽소",
+      "tags": [
+        "#관찰후합류",
+        "#해냄의아이콘"
+      ],
+      "aff": {
+        "PIVO": 69,
+        "ALA": 63,
+        "FIXO": 77,
+        "GOLEIRO": 69
+      },
+      "best": "FIXO",
+      "ability": "설계력",
+      "line": "한 발 뒤에서 판을 읽고 해법을 내는 사람",
+      "team": 0,
+      "teamName": "산타 FC",
+      "role": "FIXO",
       "play": "full",
       "gk": "ok",
       "valid": true

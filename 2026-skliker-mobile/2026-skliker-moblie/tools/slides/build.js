@@ -15,7 +15,7 @@ const data = { meta: JSON.parse(R('data/meta.json')), csv: R('data/players.csv')
 // 카드 왼쪽 아래 실명: 비공개 명단 private/roster.csv(이름·ID)에서 가져와 이 파일 안에만 넣어요 (공개 저장소엔 없음)
 const rosterPath = process.argv[4] || path.join(repo, 'private/roster.csv');
 if (fs.existsSync(rosterPath)) {
-  const rows = fs.readFileSync(rosterPath, 'utf8').replace(/^﻿/, '').split(/\r?\n/).map((l) => l.split(','));
+  const rows = require(path.resolve(repo, 'shared/csv.js')).parse(fs.readFileSync(rosterPath, 'utf8').replace(/^\uFEFF/, ''));
   const h = rows[0].map((x) => x.trim());
   const ni = h.indexOf('이름'), ii = h.indexOf('ID');
   rows.slice(1).forEach((r) => { if (r[ii] && r[ni]) data.names[r[ii].trim()] = r[ni].trim(); });
@@ -24,7 +24,7 @@ if (fs.existsSync(rosterPath)) {
 // 사진: players.csv 사진 칸의 파일(photos/…)을 data URI로 넣어서 파일 하나로도 보이게
 data.photos = {};
 {
-  const rows = data.csv.split(/\r?\n/).map((l) => l.split(','));
+  const rows = require(path.resolve(repo, 'shared/csv.js')).parse(data.csv); // 쉼표가 든 하이라이트도 안전하게
   const h = rows[0].map((x) => x.trim());
   const ii = h.indexOf('ID'), pi = h.indexOf('사진');
   const mime = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg' };

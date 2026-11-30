@@ -103,7 +103,7 @@
   const isCoach = (p) => p.role === 'COACH';
   const coaches = players.filter(isCoach);
   // 포지션별 자리: 1명 = 가운데, 2명 = 양옆 대칭, 3명 = 가운데 + 양옆
-  const ROW = { PIVO: 15, ALA: 39, FIXO: 63, GOLEIRO: 87 };
+  const ROW = { PIVO: 11, ALA: 34, FIXO: 62, GOLEIRO: 88 };
   const SPREAD = { PIVO: 22, ALA: 32, FIXO: 22, GOLEIRO: 16 };
   const slotOf = (role, i, n) => {
     const y = ROW[role] || ROW.ALA, d = SPREAD[role] || 22;
