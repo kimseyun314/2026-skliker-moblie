@@ -39,7 +39,7 @@ data.photos = {};
 // 글꼴: fonts.css(make_fonts.py로 만든 내장 글꼴)가 있으면 넣어서 인터넷 없이도 같은 글꼴로 보여요
 const fontsCss = fs.existsSync(path.join(__dirname, 'fonts.css')) ? here('fonts.css') : '';
 const safe = (s) => s.replace(/<\/script/gi, '<\\/script');
-const css = [R('shared/theme.css'), R('shared/card.css'), here('slides.css')].join('\n');
+const css = [R('shared/theme.css'), R('shared/card.css'), here('slides.css'), fs.existsSync(path.join(__dirname, 'rulebook/rulebook.css')) ? here('rulebook/rulebook.css') : ''].join('\n');
 const html = `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -59,12 +59,13 @@ ${css.replace(/@import\s+url\([^)]*\)\s*;/g, '')}
   <div id="slides"></div>
   <canvas id="confetti" width="1920" height="1080"></canvas>
   <div id="prog"></div>
-  <div id="hint">→ 다음 · ← 이전 · R 다시 · F 전체화면 · P 선수 · M 맵 · T 팀 · B 밸런스</div>
+  <div id="hint">→ 다음 · ← 이전 · R 다시 · F 전체화면 · P 선수 · M 맵 · T 팀 · B 밸런스 · G 룰</div>
   <div id="drop">players.csv · meta.json을 놓으세요</div>
   <div id="toast"></div>
 </div></div>
 <script>window.SKL_LOGO = ${JSON.stringify(logo)};
-window.SKL_SLIDES_DATA = ${safe(JSON.stringify(data))};</script>
+window.SKL_SLIDES_DATA = ${safe(JSON.stringify(data))};
+window.SKL_RULEBOOK = ${safe(fs.existsSync(path.join(__dirname, 'rulebook/slides.json')) ? here('rulebook/slides.json') : '[]')};</script>
 <script>${safe(R('shared/logic.js'))}</script>
 <script>${safe(R('shared/csv.js'))}</script>
 <script>${safe(R('shared/card.js'))}</script>

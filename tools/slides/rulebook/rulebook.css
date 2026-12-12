@@ -1,0 +1,92 @@
+/* 미니게임 룰북 디자인 (진행 슬라이드 안의 룰 소개 구간). 원본: SK라이커 미니게임 룰북 deck.css, .rbk 안으로 한정 */
+.slide.s-rbk { padding: 0; }
+.rbk { position: absolute; inset: 0; }
+.rbk *, .rbk *::before, .rbk *::after { box-sizing: border-box; }
+.rbk .rbk-sec { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.rbk aside { display: none; }
+.rbk h1, .rbk h2, .rbk h3, .rbk p, .rbk ul, .rbk ol { margin-block: 0; }
+.rbk ul { padding-inline-start: 30px; }
+#stage.rbk-on .chrome-top, #stage.rbk-on #hint { display: none; }
+#stage.rbk-on::before { display: none; }
+#stage.rbk-on #prog { background: #C42E2E; }
+.rbk .rbk-sec { padding:128px; background:#FBF6EC; color:#1E1633; font-family:'Noto Sans KR', sans-serif; display:flex; flex-direction:column; }
+.rbk .rbk-sec.dark { background:#1E1633; color:#FBF6EC; }
+.rbk .eyebrow { font-size:28px; font-weight:700; color:#C42E2E; letter-spacing:2px; margin:0 0 8px 0; }
+.rbk .dark .eyebrow { color:#FFC531; }
+.rbk h1 { font-family:'Noto Sans KR', sans-serif; font-weight:900; font-size:150px; line-height:1.05; margin:0; color:#FFC531; }
+.rbk h2 { font-family:'Noto Sans KR', sans-serif; font-weight:900; font-size:72px; line-height:1.1; margin:0; }
+.rbk .split { display:flex; gap:56px; margin-top:32px; }
+.rbk .stage { width:980px; height:640px; flex:none; }
+.rbk .side { flex:1; display:flex; flex-direction:column; gap:16px; }
+.rbk .step { display:flex; gap:16px; align-items:flex-start; }
+.rbk .step .num { flex:none; width:48px; height:48px; border-radius:24px; background:#FFC531; color:#1E1633; font-family:'Noto Sans KR', sans-serif; font-size:28px; line-height:48px; text-align:center; margin:0; font-weight:900; }
+.rbk .step .txt { font-size:28px; line-height:1.4; margin:0; }
+.rbk .note { font-size:24px; line-height:1.45; color:#5A5470; margin:0; }
+.rbk .bonus { background:#1E1633; border-radius:20px; padding:18px 24px; display:flex; flex-direction:column; gap:4px; }
+.rbk .bonus .tag { font-size:24px; font-weight:700; color:#FFC531; margin:0; }
+.rbk .bonus .btxt { font-size:26px; line-height:1.4; color:#FBF6EC; margin:0; }
+.rbk .side h3 { font-size:30px; font-weight:700; color:#FFC531; margin:0; }
+.rbk .side ul { margin:0; padding-left:30px; }
+.rbk .side li { font-size:26px; line-height:1.4; color:#E8E2F2; margin-bottom:6px; }
+.rbk .side .warn { font-size:24px; line-height:1.4; color:#1E1633; background:#FFC531; border-radius:14px; padding:12px 18px; margin:0; }
+.rbk .sub { font-size:40px; line-height:1.4; color:#E8E2F2; margin:32px 0 0 0; }
+.rbk .foot { font-size:26px; color:#BDB4D6; margin:0; position:absolute; left:128px; bottom:110px; width:1000px; }
+.rbk .cards { display:flex; gap:24px; margin-top:40px; }
+.rbk .card { flex:1; background:#1E1633; border-radius:24px; overflow:hidden; display:flex; flex-direction:column; }
+.rbk .card .band { background:#FFC531; padding:14px 28px; }
+.rbk .card .band p { font-family:'Noto Sans KR', sans-serif; font-size:30px; color:#1E1633; margin:0; font-weight:900; }
+.rbk .card .body { padding:24px 28px 28px 28px; display:flex; flex-direction:column; gap:10px; }
+.rbk .card h3 { font-family:'Noto Sans KR', sans-serif; font-weight:900; font-size:44px; line-height:1.15; color:#FBF6EC; margin:0; }
+.rbk .card .meta { font-size:26px; color:#FFC531; margin:0; font-weight:700; }
+.rbk .card .desc { font-size:24px; line-height:1.45; color:#E8E2F2; margin:0; }
+.rbk .rewards { display:flex; gap:20px; margin-top:32px; align-items:stretch; }
+.rbk .rewards .lead { font-family:'Noto Sans KR', sans-serif; font-size:36px; margin:0; width:220px; align-self:center; font-weight:900; }
+.rbk .reward { flex:1; background:#FFFFFF; border:3px solid #1E1633; border-radius:20px; padding:16px 22px; }
+.rbk .reward .rk { font-size:24px; font-weight:700; color:#C42E2E; margin:0; }
+.rbk .reward .rv { font-size:28px; font-weight:700; margin:0; line-height:1.35; }
+.rbk table.flow { border-collapse:collapse; width:1664px; margin-top:36px; }
+.rbk table.flow th { font-size:24px; color:#1E1633; background:#FFC531; padding:12px 18px; text-align:left; }
+.rbk table.flow td { font-size:26px; color:#E8E2F2; padding:12px 18px; border-bottom:2px solid #3A3058; line-height:1.35; }
+.rbk table.flow td.t { color:#FFC531; font-weight:700; width:150px; }
+.rbk .roles { display:flex; gap:24px; margin-top:28px; }
+.rbk .role { flex:1; border:2px solid #FFC531; border-radius:18px; padding:14px 22px; }
+.rbk .role .rn { font-size:26px; font-weight:700; color:#FFC531; margin:0; }
+.rbk .role .rd { font-size:24px; line-height:1.4; color:#E8E2F2; margin:0; }
+.rbk .bigs { display:flex; gap:24px; margin-top:36px; }
+.rbk .big { flex:1; border-radius:24px; padding:22px 28px; background:#1E1633; color:#FBF6EC; }
+.rbk .big .bn { font-family:'Noto Sans KR', sans-serif; font-size:104px; line-height:1; margin:0; font-weight:900; }
+.rbk .big .bl { font-size:28px; font-weight:700; margin:10px 0 0 0; }
+.rbk .big .bs { font-size:24px; line-height:1.4; margin:4px 0 0 0; }
+.rbk .big.total .bn { color:#FFC531; }
+.rbk .big.total .bs { color:#E8E2F2; }
+.rbk .big.gold { background:#F2C14E; color:#1E1633; }
+.rbk .big.purple { background:#6B4FA0; color:#FBF6EC; }
+.rbk .big.silver { background:#C9CCD3; color:#1E1633; }
+.rbk .dark .big { background:#2A2143; }
+.rbk .dark .big .bn { color:#FFC531; }
+.rbk .dark .big .bs { color:#E8E2F2; }
+.rbk .ctiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; margin-top:32px; }
+.rbk .ctiles.three { grid-template-columns:repeat(3, 1fr); }
+.rbk .ctile { background:#FBF6EC; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
+.rbk .ctile .cband { padding:10px 20px; margin:0; font-size:24px; font-weight:700; }
+.rbk .ctile.gold .cband { background:#F2C14E; color:#1E1633; }
+.rbk .ctile.purple .cband { background:#6B4FA0; color:#FBF6EC; }
+.rbk .ctile.silver .cband { background:#C9CCD3; color:#1E1633; }
+.rbk .ctile .cbody { padding:14px 20px 18px 20px; display:flex; flex-direction:column; gap:6px; }
+.rbk .ctile .cname { font-family:'Noto Sans KR', sans-serif; font-weight:900; font-size:40px; line-height:1.15; color:#1E1633; margin:0; }
+.rbk .ctile .ceff { font-size:24px; line-height:1.45; color:#3A3452; margin:0; }
+.rbk .ctile .cdur { font-size:24px; font-weight:700; color:#C42E2E; margin:0; }
+.rbk .cols { display:flex; gap:56px; margin-top:36px; }
+.rbk .cols .col { flex:1; display:flex; flex-direction:column; gap:22px; }
+.rbk .panel { background:#1E1633; border-radius:24px; padding:32px 36px; }
+.rbk table.wide td.t { width:300px; }
+.rbk .tl { display:flex; margin-top:36px; height:120px; border-radius:18px; overflow:hidden; }
+.rbk .tb { display:flex; flex-direction:column; justify-content:center; padding:0 12px; border-right:3px solid #FBF6EC; }
+.rbk .tb .tn { font-size:26px; font-weight:700; margin:0; line-height:1.3; }
+.rbk .tb .tt { font-size:24px; margin:0; line-height:1.3; }
+.rbk .tb.game { background:#1E1633; color:#FBF6EC; }
+.rbk .tb.game .tt { color:#FFC531; }
+.rbk .tb.rest { background:#E7DFCD; color:#1E1633; padding:0 6px; }
+.rbk .tb.event { background:#FFC531; color:#1E1633; }
+.rbk .card .vs { font-family:'Noto Sans KR', sans-serif; font-size:36px; line-height:1.2; color:#FBF6EC; margin:0; font-weight:900; }
+.rbk .cols .side { background:#2A2143; border-radius:24px; padding:28px 32px; }

@@ -263,3 +263,4 @@ body { font-family: var(--font); color: #fff; }
 .s-map .dot .ph { position: absolute; inset: 0; border-radius: 50%; background: #3A3A3A 50% 4% / 165% auto no-repeat; }
 .s-map .dot u { position: absolute; right: -10px; top: -8px; text-decoration: none; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 13px; background: #111; border: 2px solid currentColor; font-family: var(--display); font-size: 16px; line-height: 22px; text-align: center; color: #fff; }
 .skl-av[style*="background-image"] { background-size: 165% auto; background-position: 50% 4%; background-color: #3A3A3A; }
+

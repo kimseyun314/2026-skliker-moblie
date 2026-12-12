@@ -1,7 +1,7 @@
 /* SK라이커 시즌 클로징 데이 · 진행 슬라이드
  * 데이터: window.SKL_SLIDES_DATA = { meta, csv } (빌드할 때 data/meta.json · data/players.csv를 넣어요)
  * 유형·태그·능력치·팀은 모바일과 같은 shared/logic.js로 계산해요.
- * 조작: → / Space 다음 · ← 이전 · R 다시 재생 · F 전체 화면 · P 선수 소개 · M 포지션 맵 · T 팀 결성 · B 밸런스
+ * 조작: → / Space 다음 · ← 이전 · R 다시 재생 · F 전체 화면 · P 선수 소개 · M 포지션 맵 · T 팀 결성 · B 밸런스 · G 룰 소개
  *       players.csv · meta.json을 화면에 끌어다 놓으면 그 데이터로 바뀌어요. */
 (function () {
   'use strict';
@@ -178,9 +178,9 @@
 
     // 8. 킥오프
     const sched = meta.schedule || [
-      { time: '20:00', title: '전반전 · 팀 결성 & 미니게임', items: [['20:05', '선수카드 언박싱 · 유형 공개'], ['20:17', '팀 결성 · 조끼 · 주장 · 구호'], ['20:20', '미니게임 4판 (정확도 · 스피드 · 소통 · 팀워크)'], ['20:52', '카드 뽑기 세리머니']] },
-      { time: '21:00', title: '후반전 · 미션카드 리그전', items: [['21:00', '카드 룰 브리핑'], ['21:05', '1경기 · 12분 단판'], ['21:20', '2경기'], ['21:35', '3경기']] },
-      { time: '21:52', title: '시상 & 단체사진', items: [['🏆', '리그 우승'], ['🃏', '카드 마스터'], ['MVP', '유형별 MVP 4명'], ['🎁', '럭키드로우']] },
+      { time: '20:00', title: '전반전 · 팀 결성 & 미션 4판', items: [['20:05', '선수카드 언박싱 · 유형 공개'], ['20:17', '팀 결성 · 조끼 · 주장 · 구호'], ['20:20', '미션 4판 (정확도 · 스피드 · 담력 · 팀워크)'], ['20:52', '전설 카드 세리머니']] },
+      { time: '21:00', title: '후반전 · 미션카드 3파전', items: [['21:00', '카드 룰 브리핑'], ['21:05', '1경기 · 12분 단판'], ['21:18', '2경기'], ['21:31', '3경기']] },
+      { time: '21:48', title: '시상 & 단체사진', items: [['🏆', '3파전 우승 (총 골 수)'], ['🃏', '카드 마스터'], ['MVP', '유형별 MVP 4명'], ['🎁', '럭키드로우 (순위 순)']] },
     ];
     const cs = [teams[0] ? teams[0].color : '#E63946', '#E4F218', teams[2] ? teams[2].color : '#4EA8DE'];
     list.push({
@@ -192,6 +192,14 @@
         <div class="tl">${sched.map((s, i) => `<div class="up" style="--c:${cs[i % cs.length]};animation-delay:${.5 + i * .15}s"><b>${esc(s.time)}</b><h3>${esc(s.title)}</h3><ul>${(s.items || []).map(([a, b]) => `<li><em>${esc(a)}</em>${esc(b)}</li>`).join('')}</ul></div>`).join('')}</div>`,
       enter() { later(() => { confetti(560, 360, 160); confetti(1360, 360, 160); }, 700); },
     });
+
+    // 9~. 룰 소개: 미니게임 룰북 디자인으로 전환 (표지 → 미션 4개 → 미션카드 → 뽑는 법 → 3파전 → 경기 룰 → 카드 쓰는 법)
+    const rbkOn = () => stage.classList.add('rbk-on');
+    const rbkOff = () => stage.classList.remove('rbk-on');
+    (window.SKL_RULEBOOK || []).forEach((r, i) => list.push({
+      cls: 's-rbk', group: i === 0 ? 'rules' : undefined, band: 'RULE BRIEFING ✦ ',
+      html: `<div class="rbk">${r.html}</div>`, enter: rbkOn, leave: rbkOff,
+    }));
     return list;
   }
 
@@ -500,6 +508,7 @@
     else if (k === 'm' || k === 'M') go(idxOf('map'));
     else if (k === 't' || k === 'T') go(idxOf('draft'));
     else if (k === 'b' || k === 'B') go(idxOf('bal'));
+    else if (k === 'g' || k === 'G') go(idxOf('rules'));
   });
   stage.addEventListener('click', (e) => { const r = stage.getBoundingClientRect(); if (e.clientX > r.left + r.width / 2) go(cur + 1); else go(cur - 1); });
 
