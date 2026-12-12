@@ -34,6 +34,7 @@
 
   /* ---------- 공통 조각 ---------- */
   const tc = (p) => TYPES[p.type].color;
+  const rc = (p) => (TYPES[p.role] || TYPES[p.type]).color; // 오늘 포지션 색 (팀 결성 배지)
   const stampSvg = (text) => `<svg viewBox="0 0 230 230"><defs><path id="sc" d="M115,115 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="Oswald" font-weight="700" font-size="17" letter-spacing="5" fill="#E4F218"><textPath href="#sc">${text}</textPath></text></svg>`;
   const stamp = (big, small, ring) => `<div class="stamp pop" style="animation-delay:.6s">${stampSvg(ring)}<b>${big}${small ? `<small>${small}</small>` : ''}</b></div>`;
   const marquee = (word) => { const s = Array(8).fill(`${word} ✦ `).join(''); return `<div class="marquee"><span>${s}${s}</span></div>`; };
@@ -165,10 +166,10 @@
       cls: 's-draft', group: 'draft', band: `TEAM DRAFT ✦ ${teams.map((t) => t.name).join(' ✦ ')} ✦ `,
       html: `${ghost('TEAMS', 'right:-80px;top:40px')}
         <div class="head"><div><div class="kicker up"><b>03</b>TEAM DRAFT</div>
-          <div class="h1 up" style="animation-delay:.1s">${disp(`오늘의 ${teams.length}팀`)}<small>팀마다 골레이로 · 피보 1명씩, 아라 · 픽소가 골고루</small></div></div></div>
+          <div class="h1 up" style="animation-delay:.1s">${disp(`오늘의 ${teams.length}팀`)}<small>팀마다 골레이로 1 · 피보 1 · 아라 2 · 픽소 1, 6명 팀은 피보·픽소 1명 더</small></div></div></div>
         <div class="teams">${teams.map((t, i) => `<div class="team" style="--c:${t.color}"><div class="tn slideR" style="animation-delay:${.3 + i * .15}s"><b>${disp(t.name)}</b><span>${field.filter((p) => p.team === i).length} PLAYERS</span></div><div class="pitch fade" data-t="${i}" style="animation-delay:${.4 + i * .15}s"></div></div>`).join('')}</div>
         ${teams.slice(1).map((_, i) => `<div class="vs" data-i="${i}">VS</div>`).join('')}
-        ${field.map((p) => `<div class="pl" data-id="${esc(p.id)}" style="--c:${tc(p)};left:960px;top:620px;opacity:0">${avatar(p)}<div class="n">${esc(p.nickname)}</div><div class="r">${p.role}</div></div>`).join('')}
+        ${field.map((p) => `<div class="pl" data-id="${esc(p.id)}" style="--c:${rc(p)};left:960px;top:620px;opacity:0">${avatar(p)}<div class="n">${esc(p.nickname)}</div><div class="r">${p.role}</div></div>`).join('')}
         ${coaches.length ? `<div class="coach up" style="animation-delay:4.6s"><span class="ck">COACH</span>${coaches.map((c) => `${avatar(c)}<div><strong>${esc(c.nickname)}</strong><small>오늘의 코치 · 세 팀 모두를 응원해요</small></div>`).join('')}</div>` : ''}`,
       enter: runDraft,
     });

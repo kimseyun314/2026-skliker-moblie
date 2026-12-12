@@ -141,7 +141,7 @@
    *  - play 'cheer'는 응원 담당으로 인원이 적은 팀부터
    * 순서: 골레이로 → 피보 → 아라 → 픽소 유형별로, 그 유형이 가장 적은 팀 → 인원이 적은 팀 →
    *       구력 합이 낮은 팀 → 도전·주도 평균이 전체 평균에서 덜 벗어나는 팀에 넣어요.
-   *       당일 포지션 = 성향 유형. 골레이로 유형이 없는 팀은 골키퍼 적합도가 가장 높은 사람이 GK를 맡아요.
+   *       당일 포지션은 팀마다 assignRoles로 정해요: 골레이로 1 · 피보 1 · 아라 2 · 픽소 1 (6명째는 피보·픽소)
    * 반환: { [id]: { team: 0..T-1 | undefined, role } }
    */
   function assignTeams(players, teamCount, med) {
@@ -177,9 +177,8 @@
       }
     }
     teams.forEach((t, i) => {
-      if (!t.members.length || t.members.some((p) => result[p.id].role === 'GOLEIRO')) return;
-      const cand = t.members.filter((p) => p.gk !== 'no').sort((a, b) => b.aff.GOLEIRO - a.aff.GOLEIRO)[0] || t.members[0];
-      result[cand.id] = { team: i, role: 'GOLEIRO' };
+      const roles = assignRoles(t.members);
+      t.members.forEach((p) => { result[p.id] = { team: i, role: roles[p.id] }; });
     });
     for (const p of cheer) {
       let best = 0;
@@ -188,6 +187,36 @@
       result[p.id] = { team: best, role: 'CHEER' };
     }
     return result;
+  }
+
+  /**
+   * 한 팀 안에서 오늘 포지션 정하기: 골레이로 1 · 피보 1 · 아라 2 · 픽소 1, 6명째부터는 피보나 픽소로 1명씩 더
+   * members: enrich된 선수들 (type, aff, gk). 반환: { [id]: role }
+   * 1) 골레이로: 골레이로 유형 중 적합도가 가장 높은 사람, 없으면 골키퍼 기피(gk 'no')가 아닌 사람 중 골키퍼 적합도가 가장 높은 사람
+   * 2) 자리마다 그 유형인 사람을 먼저 넣고 (적합도 순)
+   * 3) 빈자리는 남은 사람 중 "원래 유형 적합도 - 그 자리 적합도"가 가장 작은 사람으로 채워요 (아라 자리부터)
+   * 4) 남는 사람은 원래 유형이 피보·픽소면 그대로, 아니면 피보·픽소 중 적합도가 높은 쪽
+   */
+  function assignRoles(members) {
+    const roles = {};
+    const left = members.slice();
+    const take = (p, r) => { roles[p.id] = r; left.splice(left.indexOf(p), 1); };
+    if (!left.length) return roles;
+    const gks = left.filter((p) => p.type === 'GOLEIRO').sort((a, b) => b.aff.GOLEIRO - a.aff.GOLEIRO);
+    const gk = gks[0] || left.filter((p) => p.gk !== 'no').sort((a, b) => b.aff.GOLEIRO - a.aff.GOLEIRO)[0] || left[0];
+    take(gk, 'GOLEIRO');
+    const need = { ALA: 2, PIVO: 1, FIXO: 1 };
+    ['ALA', 'PIVO', 'FIXO'].forEach((r) => {
+      left.filter((p) => p.type === r).sort((a, b) => b.aff[r] - a.aff[r]).slice(0, need[r]).forEach((p) => { take(p, r); need[r]--; });
+    });
+    ['ALA', 'ALA', 'PIVO', 'FIXO'].forEach((r) => {
+      if (need[r] <= 0 || !left.length) return;
+      const loss = (p) => p.aff[p.type] - p.aff[r];
+      const p = left.slice().sort((a, b) => loss(a) - loss(b) || b.aff[r] - a.aff[r] || String(a.id).localeCompare(String(b.id)))[0];
+      take(p, r); need[r]--;
+    });
+    left.slice().forEach((p) => take(p, p.type === 'PIVO' || p.type === 'FIXO' ? p.type : (p.aff.PIVO > p.aff.FIXO ? 'PIVO' : 'FIXO')));
+    return roles;
   }
 
   function nearest(me, players) {
@@ -243,7 +272,7 @@
     return base + (base.includes('?') ? '&' : '?') + 'p=' + encodeURIComponent(id);
   }
 
-  const SKL = { TYPES, TYPE_ORDER, QUESTIONS, QUESTION_OFFSET, DEFAULT_TEAMS, normalizeAnswers, scores, median, medians, typeOf, affinity, bestOf, tagsOf, enrich, assignTeams, nearest, newId, toPublic, teamsOf, qrUrl, resolveTeams };
+  const SKL = { TYPES, TYPE_ORDER, QUESTIONS, QUESTION_OFFSET, DEFAULT_TEAMS, normalizeAnswers, scores, median, medians, typeOf, affinity, bestOf, tagsOf, enrich, assignTeams, assignRoles, nearest, newId, toPublic, teamsOf, qrUrl, resolveTeams };
   if (typeof module !== 'undefined' && module.exports) module.exports = SKL;
   root.SKL = SKL;
 })(typeof window !== 'undefined' ? window : globalThis);

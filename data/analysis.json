@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:56:58.507Z",
+  "generatedAt": "2026-12-12T05:21:30.613Z",
   "count": 17,
   "fieldCount": 16,
   "coaches": [
@@ -148,8 +148,8 @@
       "field": 5,
       "roles": {
         "GOLEIRO": 1,
-        "FIXO": 2,
-        "ALA": 1,
+        "FIXO": 1,
+        "ALA": 2,
         "PIVO": 1,
         "CHEER": 0
       },
@@ -183,8 +183,8 @@
       "field": 5,
       "roles": {
         "GOLEIRO": 1,
-        "FIXO": 2,
-        "ALA": 1,
+        "FIXO": 1,
+        "ALA": 2,
         "PIVO": 1,
         "CHEER": 0
       },
@@ -267,7 +267,7 @@
       "line": "한 발 뒤에서 판을 읽고 해법을 내는 사람",
       "team": 1,
       "teamName": "루돌프 FC",
-      "role": "FIXO",
+      "role": "PIVO",
       "play": "full",
       "gk": "ok",
       "valid": true
@@ -447,7 +447,7 @@
       "line": "한 발 뒤에서 판을 읽고 해법을 내는 사람",
       "team": 2,
       "teamName": "눈사람 FC",
-      "role": "FIXO",
+      "role": "ALA",
       "play": "full",
       "gk": "ok",
       "valid": true
@@ -687,7 +687,7 @@
       "line": "먼저 뛰어들고, 같이 웃는 사람",
       "team": 1,
       "teamName": "루돌프 FC",
-      "role": "PIVO",
+      "role": "ALA",
       "play": "full",
       "gk": "ok",
       "valid": true

@@ -254,6 +254,12 @@
     list.forEach((p) => {
       if (assigned && assigned[p.id]) { p.team = assigned[p.id].team === undefined ? '' : assigned[p.id].team; p.role = assigned[p.id].role; }
     });
+    // 팀을 유지할 때도 오늘 포지션은 규칙(골레이로 1 · 피보 1 · 아라 2 · 픽소 1, 6명째는 피보·픽소)으로 다시 맞춰요
+    if (!assigned) {
+      const byTeam = {};
+      SKL.resolveTeams(list, m).forEach((p, i) => { if (typeof p.team === 'number' && p.role !== 'COACH' && p.role !== 'CHEER') (byTeam[p.team] = byTeam[p.team] || []).push(Object.assign(SKL.enrich(p, med), { _src: list[i] })); });
+      Object.values(byTeam).forEach((mem) => { const r = SKL.assignRoles(mem); mem.forEach((e) => { e._src.role = r[e.id]; }); });
+    }
     const resolved = SKL.resolveTeams(list, m);
 
     const rows = resolved.map((p) => {

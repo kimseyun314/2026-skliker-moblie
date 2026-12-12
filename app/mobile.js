@@ -121,11 +121,11 @@
     const i = (used[p.role] = (used[p.role] || 0) + 1) - 1;
     const [x, y] = slotOf(p.role, i, roleCount[p.role]);
     const isMe = p.id === me.id;
-    return `<div class="pl${isMe ? ' me' : ''}" style="left:${x}%;top:${y}%;--c:${TYPES[p.type].color};--i:${n}"><div class="pl-up">${avatar(p)}<div class="pn">${esc(p.nickname)}</div><div class="pt">${p.role}</div></div><div class="pl-sh"></div></div>`;
+    return `<div class="pl${isMe ? ' me' : ''}" style="left:${x}%;top:${y}%;--c:${(TYPES[p.role] || TYPES[p.type]).color};--i:${n}"><div class="pl-up">${avatar(p)}<div class="pn">${esc(p.nickname)}</div><div class="pt">${p.role}</div></div><div class="pl-sh"></div></div>`;
   }).join('');
   const cheers = mates.filter((p) => p.role === 'CHEER');
   const rosterOf = (ti) => players.filter((p) => !isCoach(p) && p.team === ti)
-    .map((q, n) => `<div class="op${q.id === me.id ? ' mine' : ''}" style="--c:${TYPES[q.type].color};--i:${n}"><span class="no">${esc(q.number)}</span><b>${esc(q.nickname)}</b><span class="rl">${q.role === 'CHEER' ? 'CHEER' : q.role}</span></div>`).join('');
+    .map((q, n) => `<div class="op${q.id === me.id ? ' mine' : ''}" style="--c:${(TYPES[q.role] || TYPES[q.type]).color};--i:${n}"><span class="no">${esc(q.number)}</span><b>${esc(q.nickname)}</b><span class="rl">${q.role === 'CHEER' ? 'CHEER' : q.role}</span></div>`).join('');
   const others = teams.map((tm, ti) => ({ tm, ti })).filter((o) => iAmCoach || o.ti !== me.team);
   const oppHtml = others.map(({ tm, ti }) => `<div class="vst">${iAmCoach ? '' : '<em>VS</em>'}<span style="color:${tm.color}">${disp(tm.name)}</span></div><div class="ops">${rosterOf(ti)}</div>`).join('');
   const coachHtml = coaches.length ? `<div class="coachbox"><div class="ck">COACH</div>${coaches.map((c) => `<div class="cc${c.id === me.id ? ' mine' : ''}">${avatar(c)}<div><b>${esc(c.nickname)}</b><small>${c.id === me.id ? '오늘은 세 팀 모두의 코치' : '오늘의 코치님 · 모든 팀을 응원해요'}</small></div><span class="no">${esc(c.number)}</span></div>`).join('')}</div>` : '';
